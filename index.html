@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detector Inteligente de Noticias | ITGAM</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/universal-sentence-encoder"></script>
+</head>
+<body>
+
+  <!-- Navegación -->
+  <header class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">VeriNews <span>IA</span></h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#analisis">Análisis</a></li>
+          <li><a href="#historial">Historial</a></li>
+          <li><a href="#acerca">Acerca de</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    
+    <!-- Módulo Inicio -->
+    <section id="inicio" class="section hero">
+      <h2>Análisis de Veracidad Asistido por Inteligencia Artificial</h2>
+      <p>
+        Herramienta inteligente orientada a clasificar textos informativos y noticias para identificar posibles fuentes confiables, contenido dudoso o desinformación directa.
+      </p>
+      <a href="#analisis" class="btn primary-btn">Comenzar Análisis</a>
+    </section>
+
+    <!-- Módulo Análisis -->
+    <section id="analisis" class="section card">
+      <h2>Módulo de Análisis</h2>
+      <p class="subtitle">Pega el cuerpo o fragmento de la noticia que deseas clasificar.</p>
+      
+      <form id="form-analisis">
+        <label for="texto-noticia" class="sr-only">Texto de la noticia</label>
+        <textarea 
+          id="texto-noticia" 
+          placeholder="Escribe o pega aquí el contenido de la noticia..." 
+          rows="6"
+          required
+        ></textarea>
+        
+        <div class="textarea-footer">
+          <span id="char-counter">0 caracteres</span>
+          <div class="action-buttons">
+            <button type="button" id="btn-ejemplo" class="btn secondary-btn">Cargar Ejemplo</button>
+            <button type="button" id="btn-limpiar" class="btn text-btn">Limpiar</button>
+            <button type="submit" id="btn-analizar" class="btn primary-btn">Analizar Noticia</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Indicador de Carga -->
+      <div id="loader" class="loader-container hidden">
+        <div class="spinner"></div>
+        <p>Procesando texto con modelo inteligente...</p>
+      </div>
+
+      <!-- Módulo Resultados -->
+      <div id="contenedor-resultado" class="result-box hidden">
+        <div class="result-header">
+          <h3>Veredicto: <span id="etiqueta-veredicto">--</span></h3>
+          <span id="tiempo-proceso" class="badge-time">-- ms</span>
+        </div>
+        <div class="result-body">
+          <p><strong>Nivel de confianza:</strong> <span id="confianza-score">--%</span></p>
+          <p><strong>Explicación del veredicto:</strong></p>
+          <p id="explicacion-texto" class="explanation-content">--</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo Historial -->
+    <section id="historial" class="section card">
+      <div class="section-header-flex">
+        <h2>Historial de Consultas</h2>
+        <button id="btn-borrar-historial" class="btn danger-btn-sm">Limpiar Historial</button>
+      </div>
+      <div id="lista-historial" class="history-list">
+        <p class="empty-state">No hay consultas registradas aún.</p>
+      </div>
+    </section>
+
+    <!-- Módulo Acerca de -->
+    <section id="acerca" class="section card">
+      <h2>Acerca de esta Aplicación</h2>
+      <p>
+        Desarrollado para la materia de <strong>Desarrollo de Aplicaciones Web Inteligentes</strong> en la carrera de 
+        <strong>Ingeniería en Tecnologías de la Información y Comunicaciones (TICS)</strong> en el <strong>ITGAM</strong>.
+      </p>
+      <div class="info-grid">
+        <div class="info-item">
+          <h4>Objetivo</h4>
+          <p>Integrar modelos inteligentes ligeros, optimizar el procesamiento en cliente y aplicar pruebas robustas contra entradas ruidosas o maliciosas.</p>
+        </div>
+        <div class="info-item">
+          <h4>Categorías</h4>
+          <ul>
+            <li><strong class="color-confiable">Posiblemente confiable:</strong> Estructura informativa sólida y neutral.</li>
+            <li><strong class="color-dudosa">Requiere verificación:</strong> Afirmaciones ambiguas o sin contexto suficiente.</li>
+            <li><strong class="color-falsa">Posiblemente falsa:</strong> Marcadores de sensacionalismo, exageración o sesgo evidente.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Cruz Torres Ricardo | Práctica 1: Web Inteligente</p>
+  </footer>
+
+  <!-- Scripts modulares -->
+  <script src="js/storage.js"></script>
+  <script src="js/knowledge_base.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
