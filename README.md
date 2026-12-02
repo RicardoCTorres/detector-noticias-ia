@@ -8,7 +8,7 @@
 ---
 
 ## 🌐 Enlace Público del Despliegue
-> **URL:** https://<tu-usuario-de-github>.github.io/<nombre-del-repositorio>/
+> **URL:**  https://ricardoctorres.github.io/detector-noticias-ia/
 
 ---
 
